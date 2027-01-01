@@ -506,15 +506,24 @@ async def setup_menu(interaction: discord.Interaction):
             "Нужны права «Управление сервером».", ephemeral=True
         )
     embed = discord.Embed(
-        title="Leukemia FAM • Набор открыт",
+        title="Uncrowned famq • Набор открыт",
         description=(
-            "**RP** — набор без откатов.\n"
-            "**CAPT** — принимаются с откатами.\n\n"
+            "**RP** — набор без откатов.\\n"
+            "**CAPT** — принимаются с откатами.\\n\\n"
             "Выберите анкету ниже."
         ),
         color=discord.Color.from_rgb(25, 25, 25)
     )
-    await interaction.channel.send(embed=embed, view=MainMenuView())
+
+    # Баннер прикрепляется к сообщению и отображается внутри embed.
+    menu_image_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "menu.webp")
+    menu_image = discord.File(menu_image_path, filename="menu.webp")
+    embed.set_image(url="attachment://menu.webp")
+    await interaction.channel.send(
+        embed=embed,
+        file=menu_image,
+        view=MainMenuView()
+    )
     await interaction.response.send_message("Главное меню опубликовано.", ephemeral=True)
 
 
