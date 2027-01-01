@@ -508,8 +508,8 @@ async def setup_menu(interaction: discord.Interaction):
     embed = discord.Embed(
         title="Uncrowned famq • Набор открыт",
         description=(
-            "**RP** — набор без откатов.\\n"
-            "**CAPT** — принимаются с откатами.\\n\\n"
+            "**RP** — набор без откатов.\n"
+            "**CAPT** — принимаются с откатами.\n\n"
             "Выберите анкету ниже."
         ),
         color=discord.Color.from_rgb(25, 25, 25)
